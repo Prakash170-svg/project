@@ -45,8 +45,8 @@ pipeline {
         script {
             withDockerRegistry(credentialsId: 'Docker-Hub', toolName: 'docker') {
                 sh """
-                docker build -t swapnilhub/loginwebappseven:latest .
-                docker push swapnilhub/loginwebappseven:latest
+                docker build -t prakash170/loginwebappseven:latest .
+                docker push prakash170/loginwebappseven:latest
                 """
             }
         }
@@ -54,12 +54,12 @@ pipeline {
 }
         stage("TRIVY"){
             steps{
-                sh "trivy image swapnilhub/loginwebappseven:latest > trivyimage.txt"
+                sh "trivy image prakash170/loginwebappseven:latest > trivyimage.txt"
             }
         } 
         stage("Deploy using Docker container"){
             steps{
-                sh "docker run -d --name=loginwebseven1 -p 8083:8080 swapnilhub/loginwebappseven:latest"
+                sh "docker run -d --name=loginwebseven1 -p 8083:8080 prakash170/loginwebappseven:latest"
             }
         }       
 }
